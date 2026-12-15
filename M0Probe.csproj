@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>ArkPad</AssemblyName>
+    <RootNamespace>M0Probe</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>ArkPad</AssemblyTitle>
+    <Product>ArkPad</Product>
+    <Version>0.4.0</Version>
+    <FileVersion>0.4.0.0</FileVersion>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- 复用主工程的输入层与映射引擎，避免两份实现 -->
+  <ItemGroup>
+    <Compile Include="..\..\arkpad\Interop\*.cs" Link="Linked\Interop\%(Filename)%(Extension)" />
+    <Compile Include="..\..\arkpad\Core\*.cs" Link="Linked\Core\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
